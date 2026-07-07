@@ -1,10 +1,6 @@
 import React from 'react';
 import { ShoppingBag, Sun, Moon, Server } from 'lucide-react';
 
-/**
- * Navbar Component
- * Offers a premium glassmorphism navbar with a theme toggle and brand presentation.
- */
 const Navbar = ({ theme, toggleTheme, productsCount }) => {
   return (
     <nav className="navbar" id="app-navbar">
@@ -38,3 +34,4 @@ const Navbar = ({ theme, toggleTheme, productsCount }) => {
 };
 
 export default Navbar;
+

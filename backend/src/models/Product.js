@@ -29,10 +29,11 @@ const productSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Automatically manage createdAt and updatedAt fields
+    timestamps: true,
   }
 );
 
 const Product = mongoose.model('Product', productSchema);
 
 module.exports = Product;
+

@@ -3,7 +3,6 @@ const dotenv = require('dotenv');
 const path = require('path');
 const Product = require('../models/Product');
 
-// Load environment variables from the backend's .env file
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 const sampleProducts = [
@@ -89,12 +88,10 @@ const seedDB = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to database.');
 
-    // Clear existing products
     console.log('Deleting existing products...');
     await Product.deleteMany({});
     console.log('Existing products cleared.');
 
-    // Insert sample products
     console.log('Inserting sample products...');
     await Product.insertMany(sampleProducts);
     console.log(`Successfully seeded ${sampleProducts.length} products!`);

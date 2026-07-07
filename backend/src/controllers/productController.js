@@ -1,11 +1,6 @@
 const Product = require('../models/Product');
 const AppError = require('../utils/appError');
 
-/**
- * @desc    Fetch all products
- * @route   GET /api/products
- * @access  Public
- */
 exports.getProducts = async (req, res, next) => {
   try {
     const products = await Product.find({}).sort({ createdAt: -1 });
@@ -21,3 +16,4 @@ exports.getProducts = async (req, res, next) => {
     next(new AppError('Could not fetch products. Please try again later.', 500));
   }
 };
+

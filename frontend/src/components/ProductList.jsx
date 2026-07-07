@@ -3,28 +3,21 @@ import { getProducts } from '../services/api';
 import ProductCard from './ProductCard';
 import { Search, AlertTriangle, RefreshCw, SlidersHorizontal, Inbox } from 'lucide-react';
 
-/**
- * ProductList Component
- * Fetches products from Express API, handles filters, sorting, search, skeletons, and error retry state.
- */
 const ProductList = ({ setLoadedCount }) => {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Filter and sort states
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('default');
 
-  // Load products from API
   const fetchProductData = async () => {
     setLoading(true);
     setError(null);
     try {
       const response = await getProducts();
-      // Inspect api.js format: { status: 'success', results: X, data: { products } }
       const fetchedProducts = response?.data?.products || response || [];
       
       setProducts(fetchedProducts);
@@ -43,18 +36,15 @@ const ProductList = ({ setLoadedCount }) => {
     fetchProductData();
   }, []);
 
-  // Filter and sort products when states change
   useEffect(() => {
     let result = [...products];
 
-    // 1) Category Filter
     if (selectedCategory !== 'All') {
       result = result.filter(
         (product) => product.category.toLowerCase() === selectedCategory.toLowerCase()
       );
     }
 
-    // 2) Search Text Filter (Name or Description match)
     if (searchTerm.trim() !== '') {
       const term = searchTerm.toLowerCase();
       result = result.filter(
@@ -65,7 +55,6 @@ const ProductList = ({ setLoadedCount }) => {
       );
     }
 
-    // 3) Sorting
     if (sortBy === 'price-asc') {
       result.sort((a, b) => a.price - b.price);
     } else if (sortBy === 'price-desc') {
@@ -77,10 +66,8 @@ const ProductList = ({ setLoadedCount }) => {
     setFilteredProducts(result);
   }, [products, searchTerm, selectedCategory, sortBy]);
 
-  // Extract unique categories for filter pills
   const categories = ['All', ...new Set(products.map((p) => p.category))];
 
-  // Render Skeletons during Loading
   if (loading) {
     return (
       <div className="catalog-loading" id="catalog-loading-section">
@@ -113,7 +100,6 @@ const ProductList = ({ setLoadedCount }) => {
     );
   }
 
-  // Render Error state
   if (error) {
     return (
       <div className="error-container" id="catalog-error-section">
@@ -132,7 +118,6 @@ const ProductList = ({ setLoadedCount }) => {
 
   return (
     <div className="product-list-wrapper" id="product-list-section">
-      {/* 1) Search and Filters Panel */}
       <div className="controls-container" id="catalog-filters">
         <div className="search-bar-wrapper">
           <Search className="search-icon" size={20} />
@@ -147,7 +132,6 @@ const ProductList = ({ setLoadedCount }) => {
         </div>
 
         <div className="filter-row">
-          {/* Category Chip Selector */}
           <div className="categories-container" id="category-filter-chips">
             {categories.map((cat) => (
               <button
@@ -161,7 +145,6 @@ const ProductList = ({ setLoadedCount }) => {
             ))}
           </div>
 
-          {/* Sort Selector */}
           <div className="sort-select-wrapper">
             <SlidersHorizontal size={16} className="sort-label-icon" style={{ color: 'var(--text-secondary)' }} />
             <label htmlFor="product-sort" className="sort-label">Sort By:</label>
@@ -179,13 +162,11 @@ const ProductList = ({ setLoadedCount }) => {
           </div>
         </div>
 
-        {/* Stats Row */}
         <div className="results-stats">
           Showing {filteredProducts.length} of {products.length} products
         </div>
       </div>
 
-      {/* 2) Products Grid */}
       {filteredProducts.length > 0 ? (
         <div className="product-grid" id="product-items-grid">
           {filteredProducts.map((product) => (
@@ -193,7 +174,6 @@ const ProductList = ({ setLoadedCount }) => {
           ))}
         </div>
       ) : (
-        /* Empty State */
         <div className="empty-state-container" id="catalog-empty-state">
           <div className="empty-icon-wrapper">
             <Inbox size={48} />
